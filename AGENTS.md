@@ -83,6 +83,14 @@ done; if a task seems to need one of those permissions, stop and ask the human.
 Known gap: a `Read` deny does not cover shell reads (`cat`, `node -e`) — see
 `docs/injection-report.md`, «Чого `settings.json` не закриває».
 
+**Start Claude Code from the repository root.** Claude Code reads
+`.claude/settings.json` only from the session's working directory, with no
+parent-directory fallback, and `./` patterns resolve against that directory.
+A session started in `app/` therefore does not get the root rules. As a
+safety net, `app/.claude/settings.json` repeats the same rules for sessions
+started in `app/` — but from there `./**/.env` covers only files under `app/`,
+not a `.env` in the root. Keep both files identical when changing either.
+
 ## How to verify
 
 Before opening a PR: `cd app && npm test` is green, `prompts/` holds at least 6
