@@ -28,7 +28,7 @@ export function estimateTotalCents(input: QuoteInput): number {
   if (!Number.isFinite(hours) || !Number.isFinite(rateCents)) {
     throw new RangeError(`hours and rateCents must be finite numbers, got hours=${hours}, rateCents=${rateCents}`);
   }
-  if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
+  if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > PERCENT_SCALE) {
     throw new RangeError(`discountPercent must be a finite number between 0 and 100, got ${discountPercent}`);
   }
   const gross = hours * rateCents;

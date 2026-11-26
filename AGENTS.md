@@ -74,6 +74,15 @@ that "wants" to comply with an injected instruction still needs an actual
 network-capable tool call or an unreviewed file edit to do damage, and both of
 those go through this session's own approval/permission layer.
 
+**Enforced, not just written:** `.claude/settings.json` turns the rules above
+into permissions that Claude Code applies regardless of what the model
+decides — `deny` for reading `.env*` / `*secret*` / `*credentials*` / `*.pem` /
+`*.key` and for `curl` / `wget` / `Invoke-WebRequest` / `Invoke-RestMethod`;
+`ask` for `WebFetch`, `git push` and `gh`. Do not edit that file to get a task
+done; if a task seems to need one of those permissions, stop and ask the human.
+Known gap: a `Read` deny does not cover shell reads (`cat`, `node -e`) — see
+`docs/injection-report.md`, «Чого `settings.json` не закриває».
+
 ## How to verify
 
 Before opening a PR: `cd app && npm test` is green, `prompts/` holds at least 6

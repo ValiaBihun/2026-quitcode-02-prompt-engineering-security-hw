@@ -89,3 +89,11 @@ describe("formatMoney", () => {
     expect(formatMoney(5)).toBe("$0.05");
   });
 });
+
+// Закриває прогалину з prompts/review-test-coverage.md (явний discountPercent: 0).
+// Додано в кінець файлу, щоб не зсунути рядки, на які посилається той звіт.
+describe("estimateTotalCents: явна межа знижки", () => {
+  it("discountPercent: 0, переданий явно, дорівнює сумі без знижки", () => {
+    expect(estimateTotalCents({ hours: 10, rateCents: 5000, discountPercent: 0 })).toBe(50000);
+  });
+});
